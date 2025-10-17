@@ -1,0 +1,39 @@
+{
+  "name": "portfolio-management-system",
+  "version": "1.0.0",
+  "description": "Portfolio Management System from Dashboard",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js",
+    "test": "NODE_ENV=test jest --verbose --forceExit --detectOpenHandles",
+    "test:watch": "NODE_ENV=test jest --watch --verbose",
+    "test:simple": "NODE_ENV=test jest tests/setup.test.js --verbose",
+    "test:ci": "NODE_ENV=test jest --ci --verbose --forceExit",
+    "build": "echo 'Build completed - No build step for Node.js'",
+    "docker:build": "docker build -t portfolio-management ."
+  },
+  "keywords": ["portfolio", "management", "dashboard", "k3s", "jenkins"],
+  "author": "Your Name",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "helmet": "^7.0.0"
+  },
+  "devDependencies": {
+    "jest": "^29.6.0",
+    "supertest": "^6.3.0",
+    "nodemon": "^3.0.0"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "verbose": true,
+    "forceExit": true,
+    "detectOpenHandles": true,
+    "testTimeout": 10000
+  }
+}
