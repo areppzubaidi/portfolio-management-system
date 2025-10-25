@@ -5,8 +5,6 @@ metadata:
   namespace: portfolio
   labels:
     app: portfolio-management
-    version: v1
-    project: portfolio-dashboard
 spec:
   replicas: 2
   selector:
@@ -16,11 +14,19 @@ spec:
     metadata:
       labels:
         app: portfolio-management
-        version: v1
     spec:
       containers:
       - name: portfolio-management
-        image: portfolio-management:latest
+        image: node:18-alpine
+        command: 
+        - sh
+        - -c
+        - |
+          apk add --no-cache git
+          git clone https://github.com/areppzubaidi/portfolio-management-system.git /app
+          cd /app
+          npm ci --only=production
+          npm start
         ports:
         - containerPort: 3000
         env:
@@ -30,16 +36,16 @@ spec:
           value: "3000"
         resources:
           requests:
-            memory: "128Mi"
-            cpu: "100m"
-          limits:
             memory: "256Mi"
             cpu: "200m"
+          limits:
+            memory: "512Mi"
+            cpu: "500m"
         livenessProbe:
           httpGet:
             path: /health
             port: 3000
-          initialDelaySeconds: 30
+          initialDelaySeconds: 90
           periodSeconds: 10
           timeoutSeconds: 5
           failureThreshold: 3
@@ -47,11 +53,7 @@ spec:
           httpGet:
             path: /ready
             port: 3000
-          initialDelaySeconds: 5
+          initialDelaySeconds: 30
           periodSeconds: 5
           timeoutSeconds: 3
           failureThreshold: 1
-        securityContext:
-          runAsNonRoot: true
-          runAsUser: 1001
-          allowPrivilegeEscalation: false
